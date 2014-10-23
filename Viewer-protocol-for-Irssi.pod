@@ -1,0 +1,149 @@
+=pod
+
+DRAFT
+
+=head1 Discussion of viewer protocol specific to Irssi
+
+Teddy is a simple, JSON based protocol and WebSocket implementation
+for Irssi, written as a Perl script.
+
+As a proof of concept, a Glowing-Bear/Weechat compatibility extension
+was created to quickly boot-strap a working client. This has its 
+disadvantages.
+
+=head1 Protocol Ideas
+
+=head2 Data structures
+
+=over
+
+=item Line of text
+
+=over
+
+=item * ID
+
+=item * Content
+
+=item * timestamp
+
+=item * message levels
+
+=item * from-nick
+(this info must be supplied by an external script!)
+
+=back
+
+=item Windowitem (Channel/Query)
+
+=over
+
+=item * Type
+
+=item * Name
+
+=item * Visible name
+
+=item * Protocol
+
+=item * Tag
+
+=item * ID
+
+=item * displaying window ID
+
+=item * data level
+
+=item * Topic/title
+
+=back
+
+=item Windows
+
+=over
+
+=item * Refnum
+
+=item * ID
+
+=item * Custom name
+
+=item * Hilight colour
+
+=back
+
+=item Servers
+
+=over
+
+=item * Tag
+
+=item * Address
+
+=item * Network
+
+=item * Nick
+
+=item * ID
+
+=back
+
+=item Nicks(?)
+
+=over
+
+=item * ID
+
+=item * Name
+
+=item * Mode
+
+=item * Host?
+
+=back
+
+=back
+
+=head2 Getters
+
+=over
+
+=item lines(window_id, count, skip) (?)
+
+=item lines(window_id, count, after_line_id)
+
+lines in a window
+
+=item actlist()
+
+the current Act: list of Irssi
+
+=item items([type])
+
+=item servers()
+
+=item windows()
+
+=item nicks(item_id)
+
+=item commands()
+
+=item dccs() ?
+
+=back
+
+=head2 Subscription
+
+=over
+
+=item * lines in a window -- per window / all windows?
+
+=item * nicks in an item
+
+=item * creation of windows
+
+=item * creation of items
+
+=item * creation of servers
+
+=back
