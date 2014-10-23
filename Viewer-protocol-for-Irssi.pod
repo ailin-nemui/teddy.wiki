@@ -146,4 +146,10 @@ the current Act: list of Irssi
 
 =item * creation of servers
 
+=item * hilights
+
+=item * private messages
+
+=item * actlist updates
+
 =back
