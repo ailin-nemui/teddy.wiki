@@ -70,6 +70,10 @@ disadvantages.
 
 =item * Hilight colour
 
+=item * active item id
+
+=item * active server id
+
 =back
 
 =item Servers
@@ -88,7 +92,7 @@ disadvantages.
 
 =back
 
-=item Nicks(?)
+=item Nicklist Nicks(?)
 
 =over
 
@@ -108,23 +112,21 @@ disadvantages.
 
 =over
 
-=item lines(window_id, count, skip) (?)
+=item lines(window_id, count, after_line_id, before_line_id, count, skip)
 
-=item lines(window_id, count, after_line_id)
-
-lines in a window
+lines in a window, count=max.returned lines, skip=skip so many lines before starting to collect, line_ids to specify a range
 
 =item actlist()
 
 the current Act: list of Irssi
 
-=item items([type])
+=item items([type], window_id)
 
 =item servers()
 
 =item windows()
 
-=item nicks(item_id)
+=item nicks(item_id, [nickname])
 
 =item commands()
 
@@ -153,3 +155,7 @@ the current Act: list of Irssi
 =item * actlist updates
 
 =back
+
+=head2 Other
+
+Error messages?
