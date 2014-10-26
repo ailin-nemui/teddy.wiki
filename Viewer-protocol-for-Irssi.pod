@@ -159,3 +159,7 @@ the current Act: list of Irssi
 =head2 Other
 
 Error messages?
+
+Subscription filters / Include/Exclude
+
+Message details (e.g line content)
