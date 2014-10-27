@@ -167,3 +167,5 @@ Message details (e.g line content)
 active window/item changes
 
 support for redirect_event?
+
+remote completions?
