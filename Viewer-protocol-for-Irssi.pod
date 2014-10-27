@@ -112,9 +112,9 @@ disadvantages.
 
 =over
 
-=item lines(window_id, count, after_line_id, before_line_id, count, skip)
+=item lines(window_id, count, after_line_id, before_line_id, count, skip, earliest = timestamp)
 
-lines in a window, count=max.returned lines, skip=skip so many lines before starting to collect, line_ids to specify a range
+lines in a window, count=max.returned lines, skip=skip so many lines before starting to collect, line_ids to specify a range, earliest line to include in notif
 
 =item actlist()
 
