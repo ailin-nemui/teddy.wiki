@@ -163,3 +163,7 @@ Error messages?
 Subscription filters / Include/Exclude
 
 Message details (e.g line content)
+
+active window/item changes
+
+support for redirect_event?
