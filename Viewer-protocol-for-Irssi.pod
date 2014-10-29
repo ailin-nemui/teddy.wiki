@@ -233,3 +233,115 @@ remote completions?
 =item * (1) realname host hops last_check gone serverop
 
 =back
+
+=head2 Events
+
+=head3 Lines
+
+=over
+
+=item Line added
+
+    {"line added":{<viewid>:[ line structures, in order ],...}}
+
+=item Line added after
+
+    {"line added after":{<viewid>:[ line structures, in order ],...}}
+
+=item Line removed
+
+    {"line removed":{<viewid>:[ line IDs ],...}}
+
+=back
+
+=head3 Windows
+
+=over
+
+=item Window created
+
+    {"window created": window structure }
+
+=item Window destroyed
+
+    {"window destroyed": window ID }
+
+=item Window refnum changed
+
+    {"window refnum changed":{"id":<windowid>,"refnum":<new refnum>,"old refnum":<old refnum>}}
+
+=item Window name changed
+
+    {"window name changed":{"id":<windowid>,"name":<new name>}}
+
+=item Window server changed
+
+    {"window server changed":{"id":<windowid>,"active_server":<new server>}}
+
+=item Window changed
+
+    {"window changed":{"id":<windowid>,"old id":<old windowid>"}}
+
+=item Window changed remote
+
+    {"window changed remote":{"id":<windowid>,"old id":<old windowid>"}}
+
+=item Window activity
+
+    {"window activity":{"id":<windowid>,"data_level":<new activity>,"hilight_color","old data_level":<old level>}}
+
+=back
+
+=head3 Nicklist
+
+=over
+
+=item Nicklist new
+
+    {"nicklist new":{<itemid>: nick structure }}
+
+=item Nicklist changed
+
+    {"nicklist changed":{<itemid>:{"nick":<new nick>,"old nick":<old nick>}}}
+
+=item Nicklist remove
+
+    {"nicklist remove":{<itemid>:{"nick":<nick>}}}
+
+=item Nicklist mode changed
+
+    {"nicklist mode change":{<itemid>:{"nick":<nick>,"prefixes":<new prefixes>,"mode":<changed mode>,"type":<change type>}}}
+
+=back
+
+=head3 Server
+
+=over
+
+=item Server connected
+
+    {"server connected": server structure }
+
+=item Server disconnected
+
+    {"server disconnected":<server tag>}
+
+=back
+
+=head3 Item
+
+=over
+
+=item Item new
+
+    {"window item new": item structure }
+
+=item Item remove
+
+    {"window item remove": item ID }
+
+=item Item changed
+
+    {"window item changed":....
+
+=back
