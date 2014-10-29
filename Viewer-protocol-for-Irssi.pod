@@ -216,7 +216,7 @@ remote completions?
 
 =over
 
-=item * id hilight text
+=item * id hilight text (prevline)
 
 =item * (1) time public private no_act (fromnick)
 
