@@ -13,100 +13,6 @@ disadvantages.
 
 =head1 Protocol Ideas
 
-=head2 Data structures
-
-=over
-
-=item Line of text
-
-=over
-
-=item * ID
-
-=item * Content
-
-=item * timestamp
-
-=item * message levels
-
-=item * from-nick
-(this info must be supplied by an external script!)
-
-=back
-
-=item Windowitem (Channel/Query)
-
-=over
-
-=item * Type
-
-=item * Name
-
-=item * Visible name
-
-=item * Protocol
-
-=item * Tag
-
-=item * ID
-
-=item * displaying window ID
-
-=item * data level
-
-=item * Topic/title
-
-=back
-
-=item Windows
-
-=over
-
-=item * Refnum
-
-=item * ID
-
-=item * Custom name
-
-=item * Hilight colour
-
-=item * active item id
-
-=item * active server id
-
-=back
-
-=item Servers
-
-=over
-
-=item * Tag
-
-=item * Address
-
-=item * Network
-
-=item * Nick
-
-=item * ID
-
-=back
-
-=item Nicklist Nicks(?)
-
-=over
-
-=item * ID
-
-=item * Name
-
-=item * Mode
-
-=item * Host?
-
-=back
-
-=back
 
 =head2 Getters
 
@@ -174,6 +80,8 @@ remote completions?
 
 =head2 Data structures
 
+The data structures follow the existing Irssi documentation. Required Detail levels to receive this data given in parentheses
+
 =head3 Server
 
 =over
@@ -192,7 +100,7 @@ remote completions?
 
 =over
 
-=item * id view
+=item * id view (active_win)
 
 =item * (1) refnum data_level name hilight_color active_server active cur_line
 
@@ -236,59 +144,69 @@ remote completions?
 
 =head2 Events
 
-=head3 Lines
+Subscription category in parentheses
+
+=head3 Line
 
 =over
 
-=item Line added
+=item (add) Line added
 
     {"line added":{<viewid>:[ line structures, in order ],...}}
 
-=item Line added after
+=item (alter) Line added after
 
     {"line added after":{<viewid>:[ line structures, in order ],...}}
 
-=item Line removed
+each first line that needs to be inserted after another line, has a C<prevline> attribute
+
+=item (alter) Line removed
 
     {"line removed":{<viewid>:[ line IDs ],...}}
 
 =back
 
-=head3 Windows
+=head3 Window
 
 =over
 
-=item Window created
+=item (ex) Window created
 
     {"window created": window structure }
 
-=item Window destroyed
+=item (ex) Window destroyed
 
     {"window destroyed": window ID }
 
-=item Window refnum changed
+=item (attr) Window refnum changed
 
     {"window refnum changed":{"id":<windowid>,"refnum":<new refnum>,"old refnum":<old refnum>}}
 
-=item Window name changed
+=item (attr) Window name changed
 
     {"window name changed":{"id":<windowid>,"name":<new name>}}
 
-=item Window server changed
+=item (attr) Window server changed
 
     {"window server changed":{"id":<windowid>,"active_server":<new server>}}
 
-=item Window changed
+=item (attr) Item changed
+
+    {"window item changed":{"id":<windowid>,"active":<new item>}}
+
+=item (change) Window changed
 
     {"window changed":{"id":<windowid>,"old id":<old windowid>"}}
 
-=item Window changed remote
+=item (change) Window changed remote
 
     {"window changed remote":{"id":<windowid>,"old id":<old windowid>"}}
 
-=item Window activity
+=item (act) Window activity
 
     {"window activity":{"id":<windowid>,"data_level":<new activity>,"hilight_color","old data_level":<old level>}}
+
+Irssi does not report activity notifications for any active or visible window, so teddy cannot report it either. Furthermore, it's difficult to get a list of visible (but not active) windows. 
 
 =back
 
@@ -296,21 +214,23 @@ remote completions?
 
 =over
 
-=item Nicklist new
+=item (ex) Nicklist new
 
     {"nicklist new":{<itemid>: nick structure }}
 
-=item Nicklist changed
+=item (ex) Nicklist changed
 
     {"nicklist changed":{<itemid>:{"nick":<new nick>,"old nick":<old nick>}}}
 
-=item Nicklist remove
+=item (ex) Nicklist remove
 
     {"nicklist remove":{<itemid>:{"nick":<nick>}}}
 
-=item Nicklist mode changed
+=item (attr) Nick mode changed
 
-    {"nicklist mode change":{<itemid>:{"nick":<nick>,"prefixes":<new prefixes>,"mode":<changed mode>,"type":<change type>}}}
+    {"nick mode change":{<itemid>:{"nick":<nick>,"prefixes":<new prefixes>,"mode":<changed mode>,"type":<change type>}}}
+
+The inconsistency in naming stems from irssi's signal naming :smile:
 
 =back
 
@@ -318,11 +238,11 @@ remote completions?
 
 =over
 
-=item Server connected
+=item (ex) Server connected
 
     {"server connected": server structure }
 
-=item Server disconnected
+=item (ex) Server disconnected
 
     {"server disconnected":<server tag>}
 
@@ -332,16 +252,30 @@ remote completions?
 
 =over
 
-=item Item new
+=item (ex) Item new
 
     {"window item new": item structure }
 
-=item Item remove
+=item (ex) Item remove
 
     {"window item remove": item ID }
 
-=item Item changed
+=item (attr) Item moved
 
-    {"window item changed":....
+    {"window item moved":{"id":<item id>,"window":<window id>,"old window":<old winid>}}
+
+=item (attr) Item name changed
+
+    {"window item name changed":{"id":<item id>,"name":...,"visible_name":...,"topic":...}}
+
+Topic is optional
+
+=item (attr) Item server changed
+
+    {"window item server changed":{"id":<item id>,"server_tag":...,"server":...}}
+
+=item (attr) Item topic changed
+
+    {"window item topic changed":{"id":<item id>,"topic":...}}
 
 =back
