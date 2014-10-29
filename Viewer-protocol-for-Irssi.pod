@@ -194,9 +194,9 @@ remote completions?
 
 =item * id view
 
-=item * (1) refnum data_level name hilight_color active_server active
+=item * (1) refnum data_level name hilight_color active_server active cur_line
 
-=item * (2) last_timestamp last_line immortal sticky_refnum level
+=item * (2) last_timestamp last_line immortal sticky_refnum level first_line lines_count
 
 =back
 
