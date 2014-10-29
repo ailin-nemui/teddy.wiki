@@ -169,3 +169,67 @@ active window/item changes
 support for redirect_event?
 
 remote completions?
+
+=head1 Docs
+
+=head2 Data structures
+
+=head3 Server
+
+=over
+
+=item * tag
+
+=item * (1) away_reason real_address nick chat_type usermode_away
+
+=item * (2) connect_time realname chatnet address port username version last_invite
+
+=item * (3) lag userhost wanted_nick connected reconnection server_operator
+
+=back
+
+=head3 Window
+
+=over
+
+=item * id view
+
+=item * (1) refnum data_level name hilight_color active_server active
+
+=item * (2) last_timestamp last_line immortal sticky_refnum level
+
+=back
+
+=head3 Item
+
+=over
+
+=item * id window type
+
+=item * (1) name visible_name chat_type topic server
+
+=item * (2) topic_by topic_time address server_tag last_unread_msg chanop unwanted ownnick
+
+=back
+
+=head3  Line
+
+=over
+
+=item * id hilight text
+
+=item * (1) time public private no_act (fromnick)
+
+=item * (2) level timelen
+
+=back
+
+=head3 Nicklist nick
+
+=over
+
+=item * nick prefixes
+
+=item * (1) realname host hops last_check gone serverop
+
+=back
