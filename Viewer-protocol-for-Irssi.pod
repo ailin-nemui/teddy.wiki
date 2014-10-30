@@ -206,7 +206,7 @@ each first line that needs to be inserted after another line, has a C<prevline> 
 
     {"window activity":{"id":<windowid>,"data_level":<new activity>,"hilight_color","old data_level":<old level>}}
 
-Irssi does not report activity notifications for any active or visible window, so teddy cannot report it either. Furthermore, it's difficult to get a list of visible (but not active) windows. 
+Irssi does not report activity notifications for any active or visible window, so teddy cannot report it either. Furthermore, it's difficult to get a list of visible (but not active) windows. If you want reports on all windows, subscribe to line add events.
 
 =back
 
