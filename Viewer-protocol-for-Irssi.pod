@@ -13,33 +13,6 @@ disadvantages.
 
 =head1 Protocol Ideas
 
-
-=head2 Getters
-
-=over
-
-=item lines(window_id, count, after_line_id, before_line_id, count, skip, earliest = timestamp)
-
-lines in a window, count=max.returned lines, skip=skip so many lines before starting to collect, line_ids to specify a range, earliest line to include in notif
-
-=item actlist()
-
-the current Act: list of Irssi
-
-=item items([type], window_id)
-
-=item servers()
-
-=item windows()
-
-=item nicks(item_id, [nickname])
-
-=item commands()
-
-=item dccs() ?
-
-=back
-
 =head2 Subscription
 
 =over
@@ -61,20 +34,6 @@ the current Act: list of Irssi
 =item * actlist updates
 
 =back
-
-=head2 Other
-
-Error messages?
-
-Subscription filters / Include/Exclude
-
-Message details (e.g line content)
-
-active window/item changes
-
-support for redirect_event?
-
-remote completions?
 
 =head1 Docs
 
@@ -152,17 +111,20 @@ Subscription category in parentheses
 
 =item (add) Line added
 
-    {"line added":{<viewid>:[ line structures, in order ],...}}
+    {"line added":
+     {<viewid>:[ line structures, in order ],...}}
 
 =item (alter) Line added after
 
-    {"line added after":{<viewid>:[ line structures, in order ],...}}
+    {"line added after":
+     {<viewid>:[ line structures, in order ],...}}
 
 each first line that needs to be inserted after another line, has a C<prevline> attribute
 
 =item (alter) Line removed
 
-    {"line removed":{<viewid>:[ line IDs ],...}}
+    {"line removed":
+     {<viewid>:[ line IDs ],...}}
 
 =back
 
@@ -180,31 +142,48 @@ each first line that needs to be inserted after another line, has a C<prevline> 
 
 =item (attr) Window refnum changed
 
-    {"window refnum changed":{"id":<windowid>,"refnum":<new refnum>,"old refnum":<old refnum>}}
+    {"window refnum changed":
+     {"id":<windowid>,
+      "refnum":<new refnum>,
+      "old refnum":<old refnum>}}
 
 =item (attr) Window name changed
 
-    {"window name changed":{"id":<windowid>,"name":<new name>}}
+    {"window name changed":
+     {"id":<windowid>,
+      "name":<new name>}}
 
 =item (attr) Window server changed
 
-    {"window server changed":{"id":<windowid>,"active_server":<new server>}}
+    {"window server changed":
+     {"id":<windowid>,
+      "active_server":<new server>}}
 
 =item (attr) Item changed
 
-    {"window item changed":{"id":<windowid>,"active":<new item>}}
+    {"window item changed":
+     {"id":<windowid>,
+      "active":<new item>}}
 
 =item (change) Window changed
 
-    {"window changed":{"id":<windowid>,"old id":<old windowid>"}}
+    {"window changed":
+     {"id":<windowid>,
+      "old id":<old windowid>"}}
 
 =item (change) Window changed remote
 
-    {"window changed remote":{"id":<windowid>,"old id":<old windowid>"}}
+    {"window changed remote":
+     {"id":<windowid>,
+      "old id":<old windowid>"}}
 
 =item (act) Window activity
 
-    {"window activity":{"id":<windowid>,"data_level":<new activity>,"hilight_color","old data_level":<old level>}}
+    {"window activity":
+     {"id":<windowid>,
+      "data_level":<new activity>,
+      "hilight_color":...,
+      "old data_level":<old level>}}
 
 Irssi does not report activity notifications for any active or visible window, so teddy cannot report it either. Furthermore, it's difficult to get a list of visible (but not active) windows. If you want reports on all windows, subscribe to line add events.
 
@@ -216,19 +195,30 @@ Irssi does not report activity notifications for any active or visible window, s
 
 =item (ex) Nicklist new
 
-    {"nicklist new":{<itemid>: nick structure }}
+    {"nicklist new":
+     {<itemid>: nick structure }}
 
 =item (ex) Nicklist changed
 
-    {"nicklist changed":{<itemid>:{"nick":<new nick>,"old nick":<old nick>}}}
+    {"nicklist changed":
+     {<itemid>:
+      {"nick":<new nick>,
+       "old nick":<old nick>}}}
 
 =item (ex) Nicklist remove
 
-    {"nicklist remove":{<itemid>:{"nick":<nick>}}}
+    {"nicklist remove":
+     {<itemid>:
+      {"nick":<nick>}}}
 
 =item (attr) Nick mode changed
 
-    {"nick mode change":{<itemid>:{"nick":<nick>,"prefixes":<new prefixes>,"mode":<changed mode>,"type":<change type>}}}
+    {"nick mode change":
+     {<itemid>:
+      {"nick":<nick>,
+       "prefixes":<new prefixes>,
+       "mode":<changed mode>,
+       "type":<change type>}}}
 
 The inconsistency in naming stems from irssi's signal naming :smile:
 
@@ -262,20 +252,231 @@ The inconsistency in naming stems from irssi's signal naming :smile:
 
 =item (attr) Item moved
 
-    {"window item moved":{"id":<item id>,"window":<window id>,"old window":<old winid>}}
+    {"window item moved":
+     {"id":<item id>,
+      "window":<window id>,
+      "old window":<old winid>}}
 
 =item (attr) Item name changed
 
-    {"window item name changed":{"id":<item id>,"name":...,"visible_name":...,"topic":...}}
+    {"window item name changed":
+     {"id":<item id>,
+      "name":...,
+      "visible_name":...,
+      "topic":...}}
 
 Topic is optional
 
 =item (attr) Item server changed
 
-    {"window item server changed":{"id":<item id>,"server_tag":...,"server":...}}
+    {"window item server changed":
+     {"id":<item id>,
+      "server_tag":...,
+      "server":...}}
 
 =item (attr) Item topic changed
 
-    {"window item topic changed":{"id":<item id>,"topic":...}}
+    {"window item topic changed":
+     {"id":<item id>,
+      "topic":...}}
 
 =back
+
+=head2 Getters
+
+Getters are for fetching current data from Irssi
+
+=head3 Line
+
+    {"line":{"get":
+     {"count":...,
+      "skip":...,
+      "level":[...],
+      "text":true/false,
+      "lv":...,
+      <viewid>:{ same attributes as above,
+                "after_line":...,
+                "before_line":... },
+      ...}}}
+
+=over
+
+=item * count: limit number of lines returned
+
+=item * skip: first skip that many lines (starting with the recent ones)
+
+=item * level: only select lines with matching level
+
+=item * text: whether to include line text or only metadata
+
+=item * lv: detail level (see data structures)
+
+=item * after_line: a line pointer of the last line not to send
+
+=item * before_line: a line pointer of the first line not to send
+
+=back
+
+=head4 Response
+
+    {"line":{<viewid>:[ line structures, in order, ... ],
+             ...}}
+
+
+=head3 Window
+
+    {"window":{"get":
+     {"refnum":[...],
+      "id":[...],
+      "data_level":...,
+      "lv":...}}}
+
+=over
+
+=item * refnum: get window with this refnum
+
+=item * id: get window with this id
+
+=item * data_level: get only windows with this data_level
+
+=item * lv: detail level
+
+=back
+
+=head4 Response
+
+    {"window":{"get":[ matching window structures ]}}
+
+
+=head3 Nicklist
+
+    {"nicklist":{"get":
+     {<itemid>:[...],
+      ...,
+      "item":[...]
+      "lv":...}}}
+
+=over
+
+=item * E<lt> itemid E<gt> can be given a nickname/list of nicknames to only receive info about this nicks
+
+=item * item: list of item id (channels) which to fetch nicklist for
+
+=item * lv: detail level
+
+=back
+
+=head4 Response
+
+    {"nicklist":{"get":
+     {<itemid>:[ nick structures... ],
+      ...}}}
+
+=head3 Server
+
+    {"server":{"get":
+     {"tag":[...],
+      "lv":...}}}
+
+=over
+
+=item * tag: filter only servers with these tags
+
+=item * lv: detail level
+
+=back
+
+=head4 Response
+
+    {"server":{"get":[ server structures... ]}}
+
+
+=head3 Item
+
+    {"item":{"get":
+     {"window":[...],
+      "id":[...],
+      "type":[...],
+      "lv":...}}}
+
+=over
+
+=item * window: only get items of this window IDs
+
+=item * id: only get items with these IDs
+
+=item * type: filter items by type ("QUERY"/"CHANNEL")
+
+=item * lv: detail level
+
+=back
+
+=head4 Response
+
+    {"item":{"get":[ item structures... ]}}
+
+
+=head2 Methods
+
+=head3 Line : Earliest
+
+set the earliest seen line that a client has seen on a view
+
+    {"line":{"earliest":
+     {<viewid>:...,
+      ...}}}
+
+=over
+
+=item * E<lt> viewid E<gt> should be given a B<timestamp> of the earliest complete timeframe. Only updates of lines with time newer than this will be transmitted.
+
+=back
+
+=head3 Window : Dehilight
+
+Remove activity marker of a window, e.g. when it was read in the viewer client
+
+    {"window":{"dehilight":
+     // to be done
+
+=head3 Window : Server Change
+
+Set another active server for a window (preferably use on empty windows only)
+
+    {"window":{"server change":
+     // to be done
+
+=head3 Window : Item Change
+
+Set the currently active item of a multi-item window
+
+=head3 Window : Change
+
+Change the currently active window B<in Irssi>
+
+=head3 Item : Change (?)
+
+=head3 Todo
+
+=over
+
+=item commands() ?
+
+=item dccs() ?
+
+=back
+
+=head2 Other
+
+Error messages?
+
+Subscription filters / Include/Exclude
+
+Message details (e.g line content)
+
+active window/item changes
+
+support for redirect_event?
+
+remote completions?
+
