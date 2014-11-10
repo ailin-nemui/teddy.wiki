@@ -456,27 +456,197 @@ Change the currently active window B<in Irssi>
 
 =head3 Item : Change (?)
 
-=head3 Todo
+=head2 Subscription management
+
+Subscriptions can be managed with four core commands, B<sub>, B<sub_set> B<sub_add> and B<sub_rm>. add and rm modify existing subscriptions, adding and removing from lists. set sets parts of the subscription while retaining the others. sub creates an initial subscription or unsubscribes from events.
+
+List filters are often present in whitelist/blacklist pairs, it usually only makes sense to use one of the lists.
+
+The special class "*" can be used to subscribe to / modify all categories.
+
+=head3 Line : Add
+
+    {"line":{"sub":
+     {"add":{"view":[...],
+             "not view":[...],
+             "level":[...],
+             "not level":[...],
+             "text":true/false,
+             "lv":...,
+             <viewid>:{"level":[...],
+                       "not level":[...],
+                       "text":true/false,
+                       "lv":...},
+             ...}}}}
+
+=head3 Line : Alter
+
+    {"line":{"sub":
+     {"alter":"view":[...],
+              "not view":[...],
+              "level":[...],
+              "not level":[...],
+              "text":true/false,
+              "lv":...,
+              <viewid>:{"level":[...],
+                        "not level":[...],
+                        "text":true/false,
+                        "lv":...},
+              ...}}}}
 
 =over
 
-=item commands() ?
+=item * (not) view: list of view IDs for which to receive line events
 
-=item dccs() ?
+=item * (not) level: list of levels that should produce line events
+
+=item * text: whether to include text
+
+=item * lv: detail level (see structure)
+
+=item * E<lt> viewid E<gt>: per-view specification of level and text
 
 =back
 
-=head2 Other
+=head3 Window : Ex
 
-Error messages?
+    {"window":{"sub":
+     {"ex":{"lv":...}}}}
 
-Subscription filters / Include/Exclude
+=over
 
-Message details (e.g line content)
+=item * lv: detail level (see data structures)
 
-active window/item changes
+=back
 
-support for redirect_event?
+=head3 Window : Attr
 
-remote completions?
+    {"window":{"sub":
+     {"attr":{"id":[...],
+              "not id":[...]}}}}
 
+=over
+
+=item * (not) id: list of window IDs for which to report
+
+=back
+
+=head3 Window : Change
+
+    {"window":{"sub":
+     {"change":{}}}}
+
+(no filters available)
+
+=head3 Window : Act
+
+    {"window":{"sub":
+     {"act":{"id":[...],
+             "not id":[...].
+             "data_level":...}}}}
+
+=over
+
+=item * (not) id: list of window IDs for which to report
+
+=item * data_level: minimum data level for which to trigger
+
+=back
+
+=head3 Nicklist : Onjoin
+
+    {"nicklist":{"sub":
+     {"onjoin":{"lv":...}}}}
+
+automatically send nick list on join
+
+=over
+
+=item * lv: detail level (see data structures)
+
+=back
+
+=head3 Nicklist : Ex
+
+    {"nicklist":{"sub":
+     {"ex":{"item":[...],
+            "not item":[...],
+            "lv":...}}}}
+
+=over
+
+=item * (not) item: list of item IDs to which to get nicklist infos
+
+=item * lv: detail level (see data structures)
+
+=back
+
+=head3 Nicklist : Attr
+
+    {"nicklist":{"sub":
+     {"attr":{"item":[...],
+              "not item":[...]}}}}
+
+=over
+
+=item * (not) item: list of item IDs to which to get mode changes
+
+=back
+
+=head3 Server : Ex
+
+    {"server":{"sub":
+     {"ex":{"lv":...}}}}
+
+=over
+
+=item * lv: detail level (see data structures)
+
+=back
+
+=head3 Item : Ex
+
+    {"item":{"sub":
+     {"ex":{"type":[...],
+            "not type":[...],
+            "lv":...}}}}
+
+=over
+
+=item * (not) type: filter the items by type
+
+=item * lv: detail level (see data structures)
+
+=back
+
+=head3 Item : Attr
+
+    {"item":{"sub":
+     {"attr":{"id":[...],
+              "not id":[...],
+              "type":[...],
+              "not type":[...]}}}}
+
+=over
+
+=item * (not) id: list of item IDs to report on
+
+=item * (not) type: filter the item changes by type
+
+=back
+
+=head2 Todo / Other
+
+=over
+
+=item * commands() ?
+
+=item * dccs() ?
+
+=item * Error messages?
+
+=item * support for redirect_event?
+
+=item * remote completions?
+
+=back
