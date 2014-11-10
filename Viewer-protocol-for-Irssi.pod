@@ -11,30 +11,6 @@ As a proof of concept, a Glowing-Bear/Weechat compatibility extension
 was created to quickly boot-strap a working client. This has its 
 disadvantages.
 
-=head1 Protocol Ideas
-
-=head2 Subscription
-
-=over
-
-=item * lines in a window -- per window / all windows?
-
-=item * nicks in an item
-
-=item * creation of windows
-
-=item * creation of items
-
-=item * creation of servers
-
-=item * hilights
-
-=item * private messages
-
-=item * actlist updates
-
-=back
-
 =head1 Docs
 
 =head2 Data structures
