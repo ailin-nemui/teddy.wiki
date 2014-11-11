@@ -13,11 +13,11 @@ disadvantages.
 
 =head1 Docs
 
-=head2 Data structures
+=head1 Data structures
 
 The data structures follow the existing Irssi documentation. Required Detail levels to receive this data given in parentheses
 
-=head3 Server
+=head2 Server
 
 =over
 
@@ -31,7 +31,7 @@ The data structures follow the existing Irssi documentation. Required Detail lev
 
 =back
 
-=head3 Window
+=head2 Window
 
 =over
 
@@ -43,7 +43,7 @@ The data structures follow the existing Irssi documentation. Required Detail lev
 
 =back
 
-=head3 Item
+=head2 Item
 
 =over
 
@@ -55,7 +55,7 @@ The data structures follow the existing Irssi documentation. Required Detail lev
 
 =back
 
-=head3  Line
+=head2  Line
 
 =over
 
@@ -67,7 +67,7 @@ The data structures follow the existing Irssi documentation. Required Detail lev
 
 =back
 
-=head3 Nicklist nick
+=head2 Nicklist nick
 
 =over
 
@@ -77,11 +77,11 @@ The data structures follow the existing Irssi documentation. Required Detail lev
 
 =back
 
-=head2 Events
+=head1 Events
 
 Subscription category in parentheses
 
-=head3 Line
+=head2 Line
 
 =over
 
@@ -104,7 +104,7 @@ each first line that needs to be inserted after another line, has a C<prevline> 
 
 =back
 
-=head3 Window
+=head2 Window
 
 =over
 
@@ -165,7 +165,7 @@ Irssi does not report activity notifications for any active or visible window, s
 
 =back
 
-=head3 Nicklist
+=head2 Nicklist
 
 =over
 
@@ -200,7 +200,7 @@ The inconsistency in naming stems from irssi's signal naming :smile:
 
 =back
 
-=head3 Server
+=head2 Server
 
 =over
 
@@ -214,7 +214,7 @@ The inconsistency in naming stems from irssi's signal naming :smile:
 
 =back
 
-=head3 Item
+=head2 Item
 
 =over
 
@@ -258,11 +258,11 @@ Topic is optional
 
 =back
 
-=head2 Getters
+=head1 Getters
 
 Getters are for fetching current data from Irssi
 
-=head3 Line
+=head2 Line
 
     {"line":{"get":
      {"count":...,
@@ -277,29 +277,43 @@ Getters are for fetching current data from Irssi
 
 =over
 
-=item * count: limit number of lines returned
+=item count
 
-=item * skip: first skip that many lines (starting with the recent ones)
+limit number of lines returned
 
-=item * level: only select lines with matching level
+=item skip
 
-=item * text: whether to include line text or only metadata
+first skip that many lines (starting with the recent ones)
 
-=item * lv: detail level (see data structures)
+=item level
 
-=item * after_line: a line pointer of the last line not to send
+only select lines with matching level
 
-=item * before_line: a line pointer of the first line not to send
+=item text
+
+whether to include line text or only metadata
+
+=item lv
+
+detail level (see data structures)
+
+=item after_line
+
+a line pointer of the last line not to send
+
+=item before_line
+
+a line pointer of the first line not to send
 
 =back
 
-=head4 Response
+=head3 Response
 
     {"line":{<viewid>:[ line structures, in order, ... ],
              ...}}
 
 
-=head3 Window
+=head2 Window
 
     {"window":{"get":
      {"refnum":[...],
@@ -309,22 +323,30 @@ Getters are for fetching current data from Irssi
 
 =over
 
-=item * refnum: get window with this refnum
+=item refnum
 
-=item * id: get window with this id
+get window with this refnum
 
-=item * data_level: get only windows with this data_level
+=item id
 
-=item * lv: detail level
+get window with this id
+
+=item data_level
+
+get only windows with this data_level
+
+=item lv
+
+detail level
 
 =back
 
-=head4 Response
+=head3 Response
 
     {"window":{"get":[ matching window structures ]}}
 
 
-=head3 Nicklist
+=head2 Nicklist
 
     {"nicklist":{"get":
      {<itemid>:[...],
@@ -334,21 +356,27 @@ Getters are for fetching current data from Irssi
 
 =over
 
-=item * E<lt> itemid E<gt> can be given a nickname/list of nicknames to only receive info about this nicks
+=item E<lt> itemid E<gt>
 
-=item * item: list of item id (channels) which to fetch nicklist for
+can be given a nickname/list of nicknames to only receive info about this nicks
 
-=item * lv: detail level
+=item item
+
+list of item id (channels) which to fetch nicklist for
+
+=item lv
+
+detail level
 
 =back
 
-=head4 Response
+=head3 Response
 
     {"nicklist":{"get":
      {<itemid>:[ nick structures... ],
       ...}}}
 
-=head3 Server
+=head2 Server
 
     {"server":{"get":
      {"tag":[...],
@@ -356,18 +384,22 @@ Getters are for fetching current data from Irssi
 
 =over
 
-=item * tag: filter only servers with these tags
+=item tag
 
-=item * lv: detail level
+filter only servers with these tags
+
+=item lv
+
+detail level
 
 =back
 
-=head4 Response
+=head3 Response
 
     {"server":{"get":[ server structures... ]}}
 
 
-=head3 Item
+=head2 Item
 
     {"item":{"get":
      {"window":[...],
@@ -377,24 +409,32 @@ Getters are for fetching current data from Irssi
 
 =over
 
-=item * window: only get items of this window IDs
+=item window
 
-=item * id: only get items with these IDs
+only get items of this window IDs
 
-=item * type: filter items by type ("QUERY"/"CHANNEL")
+=item id
 
-=item * lv: detail level
+only get items with these IDs
+
+=item type
+
+filter items by type ("QUERY"/"CHANNEL")
+
+=item lv
+
+detail level
 
 =back
 
-=head4 Response
+=head3 Response
 
     {"item":{"get":[ item structures... ]}}
 
 
-=head2 Methods
+=head1 Methods
 
-=head3 Line : Earliest
+=head2 Line : Earliest
 
 set the earliest seen line that a client has seen on a view
 
@@ -404,35 +444,50 @@ set the earliest seen line that a client has seen on a view
 
 =over
 
-=item * E<lt> viewid E<gt> should be given a B<timestamp> of the earliest complete timeframe. Only updates of lines with time newer than this will be transmitted.
+=item E<lt> viewid E<gt>
+
+should be given a B<timestamp> of the earliest complete timeframe. Only updates of lines with time newer than this will be transmitted.
 
 =back
 
-=head3 Window : Dehilight
+=head2 Window : Dehilight
 
 Remove activity marker of a window, e.g. when it was read in the viewer client
 
     {"window":{"dehilight":
-     // to be done
+     [ list of window IDs ]}}
 
-=head3 Window : Server Change
+=head2 Window : Server Change
 
 Set another active server for a window (preferably use on empty windows only)
 
     {"window":{"server change":
-     // to be done
+     {<window id>:server tag,
+      ...}}}
 
-=head3 Window : Item Change
+give a window id =E<gt> server tag mapping to change the servers
+
+=head2 Window : Item Change
 
 Set the currently active item of a multi-item window
 
-=head3 Window : Change
+    {"window":{"server change":
+     {<window id>:<itemid>,
+      ...}}}
+
+=head2 Window : Change
 
 Change the currently active window B<in Irssi>
 
-=head3 Item : Change (?)
+    {"window":{"change":<window id>}}
 
-=head2 Subscription management
+=head2 Item : Change
+
+Change window and item
+
+    {"item":{"change":<item id>}}
+
+=head1 Subscription management
 
 Subscriptions can be managed with four core commands, B<sub>, B<sub_set> B<sub_add> and B<sub_rm>. add and rm modify existing subscriptions, adding and removing from lists. set sets parts of the subscription while retaining the others. sub creates an initial subscription or unsubscribes from events.
 
@@ -440,7 +495,7 @@ List filters are often present in whitelist/blacklist pairs, it usually only mak
 
 The special class "*" can be used to subscribe to / modify all categories.
 
-=head3 Line : Add
+=head2 Line : Add
 
     {"line":{"sub":
      {"add":{"view":[...],
@@ -455,7 +510,7 @@ The special class "*" can be used to subscribe to / modify all categories.
                        "lv":...},
              ...}}}}
 
-=head3 Line : Alter
+=head2 Line : Alter
 
     {"line":{"sub":
      {"alter":"view":[...],
@@ -472,30 +527,42 @@ The special class "*" can be used to subscribe to / modify all categories.
 
 =over
 
-=item * (not) view: list of view IDs for which to receive line events
+=item (not) view
 
-=item * (not) level: list of levels that should produce line events
+list of view IDs for which to receive line events
 
-=item * text: whether to include text
+=item (not) level
 
-=item * lv: detail level (see structure)
+list of levels that should produce line events
 
-=item * E<lt> viewid E<gt>: per-view specification of level and text
+=item text
+
+whether to include text
+
+=item lv
+
+detail level (see structure)
+
+=item E<lt> viewid E<gt>
+
+per-view specification of level and text
 
 =back
 
-=head3 Window : Ex
+=head2 Window : Ex
 
     {"window":{"sub":
      {"ex":{"lv":...}}}}
 
 =over
 
-=item * lv: detail level (see data structures)
+=item lv
+
+detail level (see data structures)
 
 =back
 
-=head3 Window : Attr
+=head2 Window : Attr
 
     {"window":{"sub":
      {"attr":{"id":[...],
@@ -503,18 +570,26 @@ The special class "*" can be used to subscribe to / modify all categories.
 
 =over
 
-=item * (not) id: list of window IDs for which to report
+=item (not) id
+
+list of window IDs for which to report
 
 =back
 
-=head3 Window : Change
+=head2 Window : Change
 
     {"window":{"sub":
-     {"change":{}}}}
+     {"change":{"remote":true/false}}}}
 
-(no filters available)
+=over
 
-=head3 Window : Act
+=item remove
+
+include remote changes
+
+=back
+
+=head2 Window : Act
 
     {"window":{"sub":
      {"act":{"id":[...],
@@ -523,13 +598,17 @@ The special class "*" can be used to subscribe to / modify all categories.
 
 =over
 
-=item * (not) id: list of window IDs for which to report
+=item (not) id
 
-=item * data_level: minimum data level for which to trigger
+list of window IDs for which to report
+
+=item data_level
+
+minimum data level for which to trigger
 
 =back
 
-=head3 Nicklist : Onjoin
+=head2 Nicklist : Onjoin
 
     {"nicklist":{"sub":
      {"onjoin":{"lv":...}}}}
@@ -538,11 +617,13 @@ automatically send nick list on join
 
 =over
 
-=item * lv: detail level (see data structures)
+=item lv
+
+detail level (see data structures)
 
 =back
 
-=head3 Nicklist : Ex
+=head2 Nicklist : Ex
 
     {"nicklist":{"sub":
      {"ex":{"item":[...],
@@ -551,13 +632,17 @@ automatically send nick list on join
 
 =over
 
-=item * (not) item: list of item IDs to which to get nicklist infos
+=item (not) item
 
-=item * lv: detail level (see data structures)
+list of item IDs to which to get nicklist infos
+
+=item lv
+
+detail level (see data structures)
 
 =back
 
-=head3 Nicklist : Attr
+=head2 Nicklist : Attr
 
     {"nicklist":{"sub":
      {"attr":{"item":[...],
@@ -565,22 +650,26 @@ automatically send nick list on join
 
 =over
 
-=item * (not) item: list of item IDs to which to get mode changes
+=item (not) item
+
+list of item IDs to which to get mode changes
 
 =back
 
-=head3 Server : Ex
+=head2 Server : Ex
 
     {"server":{"sub":
      {"ex":{"lv":...}}}}
 
 =over
 
-=item * lv: detail level (see data structures)
+=item lv
+
+detail level (see data structures)
 
 =back
 
-=head3 Item : Ex
+=head2 Item : Ex
 
     {"item":{"sub":
      {"ex":{"type":[...],
@@ -589,13 +678,17 @@ automatically send nick list on join
 
 =over
 
-=item * (not) type: filter the items by type
+=item (not) type
 
-=item * lv: detail level (see data structures)
+filter the items by type
+
+=item lv
+
+detail level (see data structures)
 
 =back
 
-=head3 Item : Attr
+=head2 Item : Attr
 
     {"item":{"sub":
      {"attr":{"id":[...],
@@ -605,13 +698,17 @@ automatically send nick list on join
 
 =over
 
-=item * (not) id: list of item IDs to report on
+=item (not) id
 
-=item * (not) type: filter the item changes by type
+list of item IDs to report on
+
+=item (not) type
+
+filter the item changes by type
 
 =back
 
-=head2 Todo / Other
+=head1 Todo / Other
 
 =over
 
