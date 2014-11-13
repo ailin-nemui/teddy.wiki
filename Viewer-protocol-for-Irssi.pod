@@ -8,14 +8,15 @@ Teddy is a simple, JSON based protocol and WebSocket implementation
 for Irssi, written as a Perl script.
 
 As a proof of concept, a Glowing-Bear/Weechat compatibility extension
-was created to quickly boot-strap a working client. This has its 
+was created to quickly boot-strap a working client. This has its
 disadvantages.
 
 =head1 Docs
 
 =head1 Data structures
 
-The data structures follow the existing Irssi documentation. Required Detail levels to receive this data given in parentheses
+The data structures follow the existing Irssi documentation. Required
+Detail levels to receive this data given in parentheses
 
 =head2 Server
 
@@ -95,7 +96,8 @@ Subscription category in parentheses
     {"line added after":
      {<viewid>:[ line structures, in order ],...}}
 
-each first line that needs to be inserted after another line, has a C<prevline> attribute
+each first line that needs to be inserted after another line, has a
+C<prevline> attribute
 
 =item (alter) Line removed
 
@@ -161,7 +163,10 @@ each first line that needs to be inserted after another line, has a C<prevline> 
       "hilight_color":...,
       "old data_level":<old level>}}
 
-Irssi does not report activity notifications for any active or visible window, so teddy cannot report it either. Furthermore, it's difficult to get a list of visible (but not active) windows. If you want reports on all windows, subscribe to line add events.
+Irssi does not report activity notifications for any active or visible
+window, so teddy cannot report it either. Furthermore, it's difficult
+to get a list of visible (but not active) windows. If you want reports
+on all windows, subscribe to line add events.
 
 =back
 
@@ -196,7 +201,7 @@ Irssi does not report activity notifications for any active or visible window, s
        "mode":<changed mode>,
        "type":<change type>}}}
 
-The inconsistency in naming stems from irssi's signal naming :smile:
+The inconsistency in naming stems from irssi's signal naming.
 
 =back
 
@@ -268,6 +273,7 @@ Getters are for fetching current data from Irssi
      {"count":...,
       "skip":...,
       "level":[...],
+      "not level":[...],
       "text":true/false,
       "lv":...,
       <viewid>:{ same attributes as above,
@@ -285,7 +291,7 @@ limit number of lines returned
 
 first skip that many lines (starting with the recent ones)
 
-=item level
+=item (not) level
 
 only select lines with matching level
 
@@ -309,8 +315,9 @@ a line pointer of the first line not to send
 
 =head3 Response
 
-    {"line":{<viewid>:[ line structures, in order, ... ],
-             ...}}
+    {"line":{"get":
+     {<viewid>:[ line structures, in order, ... ],
+       ...}}
 
 
 =head2 Window
@@ -319,6 +326,7 @@ a line pointer of the first line not to send
      {"refnum":[...],
       "id":[...],
       "data_level":...,
+      "active":true,
       "lv":...}}}
 
 =over
@@ -351,18 +359,24 @@ detail level
     {"nicklist":{"get":
      {<itemid>:[...],
       ...,
-      "item":[...]
+      "item":[...],
+      "prefix":...,
       "lv":...}}}
 
 =over
 
 =item E<lt> itemid E<gt>
 
-can be given a nickname/list of nicknames to only receive info about this nicks
+can be given a nickname/list of nicknames to only receive info about
+this nicks
 
 =item item
 
 list of item id (channels) which to fetch nicklist for
+
+=item prefix
+
+only get nicks with this prefix
 
 =item lv
 
@@ -446,20 +460,24 @@ set the earliest seen line that a client has seen on a view
 
 =item E<lt> viewid E<gt>
 
-should be given a B<timestamp> of the earliest complete timeframe. Only updates of lines with time newer than this will be transmitted.
+should be given a B<timestamp> of the earliest complete
+timeframe. Only updates of lines with time newer than this will be
+transmitted.
 
 =back
 
 =head2 Window : Dehilight
 
-Remove activity marker of a window, e.g. when it was read in the viewer client
+Remove activity marker of a window, e.g. when it was read in the
+viewer client
 
     {"window":{"dehilight":
      [ list of window IDs ]}}
 
 =head2 Window : Server Change
 
-Set another active server for a window (preferably use on empty windows only)
+Set another active server for a window (preferably use on empty
+windows only)
 
     {"window":{"server change":
      {<window id>:server tag,
@@ -489,11 +507,17 @@ Change window and item
 
 =head1 Subscription management
 
-Subscriptions can be managed with four core commands, B<sub>, B<sub_set> B<sub_add> and B<sub_rm>. add and rm modify existing subscriptions, adding and removing from lists. set sets parts of the subscription while retaining the others. sub creates an initial subscription or unsubscribes from events.
+Subscriptions can be managed with four core commands, B<sub>,
+B<sub_set> B<sub_add> and B<sub_rm>. add and rm modify existing
+subscriptions, adding and removing from lists. set sets parts of the
+subscription while retaining the others. sub creates an initial
+subscription or unsubscribes from events.
 
-List filters are often present in whitelist/blacklist pairs, it usually only makes sense to use one of the lists.
+List filters are often present in whitelist/blacklist pairs, it
+usually only makes sense to use one of the lists.
 
-The special class "*" can be used to subscribe to / modify all categories.
+The special class "*" can be used to subscribe to / modify all
+categories.
 
 =head2 Line : Add
 
