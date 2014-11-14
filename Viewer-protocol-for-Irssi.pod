@@ -68,6 +68,9 @@ Detail levels to receive this data given in parentheses
 
 =back
 
+fromnick is not supported by core Irssi (such information is not
+recorded)
+
 =head2 Nicklist nick
 
 =over
@@ -265,7 +268,9 @@ Topic is optional
 
 =head1 Getters
 
-Getters are for fetching current data from Irssi
+Getters are for fetching current data from Irssi. Parameters are
+optional. Most parameters act as filters to limit the result set. If
+they are omitted, all objects are returned.
 
 =head2 Line
 
@@ -311,7 +316,14 @@ a line pointer of the last line not to send
 
 a line pointer of the first line not to send
 
+=item E<lt> viewid E<gt>
+
+view(s) of which to fetch lines
+
 =back
+
+If you want to do something useful with this you will want to give at
+least one viewid.
 
 =head3 Response
 
@@ -326,7 +338,7 @@ a line pointer of the first line not to send
      {"refnum":[...],
       "id":[...],
       "data_level":...,
-      "active":true,
+      "active":true/false,
       "lv":...}}}
 
 =over
@@ -343,9 +355,13 @@ get window with this id
 
 get only windows with this data_level
 
+=item active
+
+get only active window
+
 =item lv
 
-detail level
+detail level (see data structures)
 
 =back
 
@@ -380,9 +396,12 @@ only get nicks with this prefix
 
 =item lv
 
-detail level
+detail level (see data structures)
 
 =back
+
+Use itemid with a nickname to query a specific nick, or use item to
+get the (prefix-filtered or complete) nicklist of that item.
 
 =head3 Response
 
@@ -404,7 +423,7 @@ filter only servers with these tags
 
 =item lv
 
-detail level
+detail level (see data structures)
 
 =back
 
@@ -437,7 +456,7 @@ filter items by type ("QUERY"/"CHANNEL")
 
 =item lv
 
-detail level
+detail level (see data structures)
 
 =back
 
@@ -607,7 +626,7 @@ list of window IDs for which to report
 
 =over
 
-=item remove
+=item remote
 
 include remote changes
 
