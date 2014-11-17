@@ -2,21 +2,21 @@
 
 DRAFT
 
-=head1 Discussion of viewer protocol specific to Irssi
+=head1 Viewer protocol specific to Irssi
 
 Teddy is a simple, JSON based protocol and WebSocket implementation
 for Irssi, written as a Perl script.
 
-As a proof of concept, a Glowing-Bear/Weechat compatibility extension
-was created to quickly boot-strap a working client. This has its
-disadvantages.
+This is the "nu" extension set to implement a viewer client.
 
 =head1 Docs
 
 =head1 Data structures
 
 The data structures follow the existing Irssi documentation. Required
-Detail levels to receive this data given in parentheses
+Detail levels to receive this data given in parentheses. The
+structures are returned as indicated from events and getters and are
+serialised of the corresponding Irssi objects.
 
 =head2 Server
 
@@ -83,7 +83,10 @@ recorded)
 
 =head1 Events
 
-Subscription category in parentheses
+Events are sent when subscribed to them using subscription
+methods. They are modelled after the corresponding Irssi signals and
+are grouped by the corresponding data structures. The Subscription
+category is given in parentheses before the event name.
 
 =head2 Line
 
@@ -124,46 +127,46 @@ C<prevline> attribute
 =item (attr) Window refnum changed
 
     {"window refnum changed":
-     {"id":<windowid>,
-      "refnum":<new refnum>,
+     {"id"        :<windowid>,
+      "refnum"    :<new refnum>,
       "old refnum":<old refnum>}}
 
 =item (attr) Window name changed
 
     {"window name changed":
-     {"id":<windowid>,
+     {"id"  :<windowid>,
       "name":<new name>}}
 
 =item (attr) Window server changed
 
     {"window server changed":
-     {"id":<windowid>,
+     {"id"           :<windowid>,
       "active_server":<new server>}}
 
 =item (attr) Item changed
 
     {"window item changed":
-     {"id":<windowid>,
+     {"id"    :<windowid>,
       "active":<new item>}}
 
 =item (change) Window changed
 
     {"window changed":
-     {"id":<windowid>,
-      "old id":<old windowid>"}}
+     {"id"    :<windowid>,
+      "old id":<old windowid>}}
 
 =item (change) Window changed remote
 
     {"window changed remote":
-     {"id":<windowid>,
-      "old id":<old windowid>"}}
+     {"id"    :<windowid>,
+      "old id":<old windowid>}}
 
 =item (act) Window activity
 
     {"window activity":
-     {"id":<windowid>,
-      "data_level":<new activity>,
-      "hilight_color":...,
+     {"id"            :<windowid>,
+      "data_level"    :<new activity>,
+      "hilight_color" :...,
       "old data_level":<old level>}}
 
 Irssi does not report activity notifications for any active or visible
@@ -186,7 +189,7 @@ on all windows, subscribe to line add events.
 
     {"nicklist changed":
      {<itemid>:
-      {"nick":<new nick>,
+      {"nick"    :<new nick>,
        "old nick":<old nick>}}}
 
 =item (ex) Nicklist remove
@@ -199,12 +202,17 @@ on all windows, subscribe to line add events.
 
     {"nick mode change":
      {<itemid>:
-      {"nick":<nick>,
+      {"nick"    :<nick>,
        "prefixes":<new prefixes>,
-       "mode":<changed mode>,
-       "type":<change type>}}}
+       "mode"    :<changed mode>,
+       "type"    :<change type>}}}
 
 The inconsistency in naming stems from irssi's signal naming.
+
+=item (onjoin) Nicklist
+
+    {"nicklist":
+     {<itemid>:[ nick structures, ... ]}}
 
 =back
 
@@ -237,31 +245,31 @@ The inconsistency in naming stems from irssi's signal naming.
 =item (attr) Item moved
 
     {"window item moved":
-     {"id":<item id>,
-      "window":<window id>,
+     {"id"        :<item id>,
+      "window"    :<window id>,
       "old window":<old winid>}}
 
 =item (attr) Item name changed
 
     {"window item name changed":
-     {"id":<item id>,
-      "name":...,
+     {"id"          :<item id>,
+      "name"        :...,
       "visible_name":...,
-      "topic":...}}
+      "topic"       :...}}
 
 Topic is optional
 
 =item (attr) Item server changed
 
     {"window item server changed":
-     {"id":<item id>,
+     {"id"        :<item id>,
       "server_tag":...,
-      "server":...}}
+      "server"    :...}}
 
 =item (attr) Item topic changed
 
     {"window item topic changed":
-     {"id":<item id>,
+     {"id"   :<item id>,
       "topic":...}}
 
 =back
@@ -275,12 +283,12 @@ they are omitted, all objects are returned.
 =head2 Line
 
     {"line":{"get":
-     {"count":...,
-      "skip":...,
-      "level":[...],
+     {"count"    :...,
+      "skip"     :...,
+      "level"    :[...],
       "not level":[...],
-      "text":true/false,
-      "lv":...,
+      "text"     :true/false,
+      "lv"       :...,
       <viewid>:{ same attributes as above,
                 "after_line":...,
                 "before_line":... },
@@ -310,11 +318,11 @@ detail level (see data structures)
 
 =item after_line
 
-a line pointer of the last line not to send
+a line ID of the last line not to send
 
 =item before_line
 
-a line pointer of the first line not to send
+a line ID of the first line not to send
 
 =item E<lt> viewid E<gt>
 
@@ -335,11 +343,11 @@ least one viewid.
 =head2 Window
 
     {"window":{"get":
-     {"refnum":[...],
-      "id":[...],
+     {"refnum"    :[...],
+      "id"        :[...],
       "data_level":...,
-      "active":true/false,
-      "lv":...}}}
+      "active"    :true/false,
+      "lv"        :...}}}
 
 =over
 
@@ -373,11 +381,11 @@ detail level (see data structures)
 =head2 Nicklist
 
     {"nicklist":{"get":
-     {<itemid>:[...],
-      ...,
-      "item":[...],
+     {"item"  :[...],
       "prefix":...,
-      "lv":...}}}
+      "lv"    :...,
+      <itemid>:[...],
+      ...}}}
 
 =over
 
@@ -413,7 +421,7 @@ get the (prefix-filtered or complete) nicklist of that item.
 
     {"server":{"get":
      {"tag":[...],
-      "lv":...}}}
+      "lv" :...}}}
 
 =over
 
@@ -436,9 +444,9 @@ detail level (see data structures)
 
     {"item":{"get":
      {"window":[...],
-      "id":[...],
-      "type":[...],
-      "lv":...}}}
+      "id"    :[...],
+      "type"  :[...],
+      "lv"    :...}}}
 
 =over
 
@@ -464,6 +472,249 @@ detail level (see data structures)
 
     {"item":{"get":[ item structures... ]}}
 
+
+=head2 Subscription checking
+
+To receive the current subscriptions and filter settings.
+
+    {"subscription":{"get":
+     {<class>:
+      {<category>:{},
+       ...},
+      ...}}}
+
+=over
+
+=item E<lt> class E<gt>
+
+the data structure class
+
+=item E<lt> category E<gt>
+
+the category of events
+
+=back
+
+=head3 Response
+
+    {"subscription":{"get":{ subscription configuration... }}}
+
+
+=head2 Commandlist
+
+get a list of all commands currently known to Irssi
+
+    {"commandlist":{"get":{}}}
+
+=head3 Response
+
+    {"commandlist":{"get":[ list of commands, ... ]}}
+
+Hint, to get the command character you can use
+C<{"parse":{"data":"$k"}}>
+
+=head2 Line : Bookmark
+
+Retrieving information about bookmarks, e.g. trackbar
+
+    {"line":{"bookmark":
+     {"name" :...,
+      "count":true/false,
+      "text" :true/false,
+      "lv"   :...,
+      <viewid>:{ "lv":... },
+      ...}}}
+
+=over
+
+=item name
+
+name of the bookmark
+
+=item count
+
+whether to count the lines from bottom (avoid if not required)
+
+=item text
+
+whether to include line text or only metadata
+
+=back
+
+=head3 Response
+
+    {"line":{"get":
+     {<viewid>: the line structure or null if not found,
+       ...}}
+
+a I<count> field will be included if requested
+
+=head2 Window : Find
+
+Find window by name or level
+
+    {"window":{"find":
+     {"name"  :...,
+      "server":...
+      "level" :[...],
+      "lv"    :...}}}
+
+=over
+
+=item name
+
+Window name or maybe item name inside window
+
+=item server
+
+server tag to find window of specific server
+
+=item level
+
+search for window with specified level
+
+=item lv
+
+detail level (see data structures)
+
+=back
+
+=head3 Response
+
+    {"window":{"find": window structure, or [] if not found }}
+
+=head3 Item : Find
+
+Find item by name
+
+    {"item":{"find":
+     {"name"  :...,
+      "server":...,
+      "window":...,
+      "type"  :...,
+      "lv"    :...}}}
+
+=over
+
+=item name
+
+name of item (must not be I<null>)
+
+=item server
+
+server tag of item
+
+=item window
+
+only search in window with this window ID
+
+=item type
+
+restrict to QUERY/CHANNEL
+
+=item lv
+
+detail level (see data structures)
+
+=back
+
+=head3 Response
+
+    {"item":{"find": item structure, or [] if not found }}
+
+=head2 Nicklist : Find
+
+Find nick by mask (if known to Irssi)
+
+    {"nicklist":{"find":
+     {"mask"    :...,
+      "item"    :...,
+      "multiple":true/false,
+      "lv"      :...}}}
+
+=over
+
+=item mask
+
+mask of nick!user@host (must not be I<null>)
+
+=item item
+
+item ID of channel (must not be I<null>)
+
+=item multiple
+
+whether to search the whole nicklist or return first nick (avoid if
+not required)
+
+=item lv
+
+detail level (see data structures)
+
+=back
+
+=head3 Response
+
+    {"nicklist":{"find":
+     {<itemid>: nick structure }}}
+
+Responses may be incomplete if Irssi did not sync the channel (too
+many users), or syncing is turned off.
+
+=head2 Parse Irssi "Special Variables"
+
+    {"parse":
+     {"item"  :...,
+      "server":...,
+      "active":true/false,
+      "data"  :[...]}}
+
+return the Irssi-evaluation of variables such as '$N'
+
+=over
+
+=item item
+
+item ID
+
+=item server
+
+server tag
+
+=item active
+
+use active window
+
+=item data
+
+string to evaluate
+
+=back
+
+=head3 Response
+
+    {"parse":[ result string, ... ]}
+
+
+=head2 Info Fetch
+
+retrieve info stored with info store
+
+    {"info fetch":<client name>}
+
+=over
+
+=item E<lt> client name E<gt>
+
+a unique identifier for your teddy client
+
+=back
+
+=head3 Response
+
+    {"info fetch":...}
+
+returns the data previously stored under this client name, or []
 
 =head1 Methods
 
@@ -524,48 +775,171 @@ Change window and item
 
     {"item":{"change":<item id>}}
 
+=head2 Input
+
+Input commands or text to channels and Irssi
+
+    {"input":
+     {"item"   :...,
+      "server" :...,
+      "window" :...,
+      "active" :true/false,
+      "data"   :[...],
+      "command":[...],
+      "text"   :[...]}}
+
+=over
+
+=item item
+
+item ID of channel/query
+
+=item server
+
+server tag of server
+
+=item window
+
+window ID of window
+
+=item active
+
+use the currently in Irssi active window
+
+=item data
+
+send this data as if input on the Irssi input line
+
+=item command
+
+send this data as command (omit any / )
+
+=item text
+
+escape this data automatically if it starts with the cmdchar
+
+=back
+
+=head2 Complete Word
+
+ask Irssi for completion
+
+    {"complete word":
+     {"window"   :...,
+      "item"     :...,
+      "word"     :...,
+      "linestart":...}}
+
+B<Caveat>, Irssi can only complete I<by window>. If you specify an
+item, that item will be activated for convenience, be careful.
+
+=over
+
+=item window
+
+window ID for completion (will use active item and server)
+
+=item item
+
+item ID (item will be activated if necessary!)
+
+=item word
+
+(partial) word to complete (must not be I<null>)
+
+=item linestart
+
+content of input line B<before> word (must not be I<null>)
+
+=back
+
+=head3 Response
+
+    {"complete word":
+     {"space":...,
+      "list" :[...]}}
+
+=head2 Info Store
+
+store some client data inside Irssi
+
+    {"info store":{<client name>:...}}
+
+=over
+
+=item E<lt> client name E<gt>
+
+a unique identifier for your teddy client
+
+=back
+
+please store only small amounts of data, it is stored in the global
+Irssi /set config as ipw_clientdata (that means it is persistent if
+the user has autosave on or /save)
+
+=head2 Disconnect
+
+close the connection of the socket
+
+    {"disconnect":{}}
+
+
+
 =head1 Subscription management
 
 Subscriptions can be managed with four core commands, B<sub>,
-B<sub_set> B<sub_add> and B<sub_rm>. add and rm modify existing
-subscriptions, adding and removing from lists. set sets parts of the
-subscription while retaining the others. sub creates an initial
-subscription or unsubscribes from events.
+B<sub_add> and B<sub_rm>. To make or replace a subscription, use the
+B<sub> command.
+
+sub_add can be used to B<add items to a filter> list or to B<remove
+filters> by adding them with the I<null> value.
+
+To B<remove items from a filter> list, use sub_rm for modifying the
+existing subscriptions.
+
+B<Unsubscribe from events> by using the sub command with the I<null>
+value.
 
 List filters are often present in whitelist/blacklist pairs, it
 usually only makes sense to use one of the lists.
 
-The special class "*" can be used to subscribe to / modify all
-categories.
+Subscriptions are generally structured in a
+"class"-E<gt>sub-E<gt>"category"-E<gt>"filters" fashion.  The special
+value "*" can be used to subscribe to / modify all classes / categories.
+
+Only the "sub" command is shown in the documentation below, but the
+same syntax can be used for sub_add and sub_rm.
+
+Subscriptions can be verified with the subscription getter (see above).
 
 =head2 Line : Add
 
     {"line":{"sub":
-     {"add":{"view":[...],
-             "not view":[...],
-             "level":[...],
+     {"add":{"view"     :[...],
+             "not view" :[...],
+             "level"    :[...],
              "not level":[...],
-             "text":true/false,
-             "lv":...,
-             <viewid>:{"level":[...],
+             "text"     :true/false,
+             "lv"       :...,
+             <viewid>:{"level"    :[...],
                        "not level":[...],
-                       "text":true/false,
-                       "lv":...},
+                       "text"     :true/false,
+                       "lv"       :...},
              ...}}}}
 
 =head2 Line : Alter
 
     {"line":{"sub":
-     {"alter":"view":[...],
-              "not view":[...],
-              "level":[...],
+     {"alter":"view"     :[...],
+              "not view" :[...],
+              "level"    :[...],
               "not level":[...],
-              "text":true/false,
-              "lv":...,
-              <viewid>:{"level":[...],
+              "text"     :true/false,
+              "lv"       :...,
+              <viewid>:{"level"    :[...],
                         "not level":[...],
-                        "text":true/false,
-                        "lv":...},
+                        "text"     :true/false,
+                        "lv"       :...},
               ...}}}}
 
 =over
@@ -608,7 +982,7 @@ detail level (see data structures)
 =head2 Window : Attr
 
     {"window":{"sub":
-     {"attr":{"id":[...],
+     {"attr":{"id"    :[...],
               "not id":[...]}}}}
 
 =over
@@ -635,8 +1009,8 @@ include remote changes
 =head2 Window : Act
 
     {"window":{"sub":
-     {"act":{"id":[...],
-             "not id":[...].
+     {"act":{"id"        :[...],
+             "not id"    :[...].
              "data_level":...}}}}
 
 =over
@@ -669,9 +1043,9 @@ detail level (see data structures)
 =head2 Nicklist : Ex
 
     {"nicklist":{"sub":
-     {"ex":{"item":[...],
+     {"ex":{"item"    :[...],
             "not item":[...],
-            "lv":...}}}}
+            "lv"      :...}}}}
 
 =over
 
@@ -688,7 +1062,7 @@ detail level (see data structures)
 =head2 Nicklist : Attr
 
     {"nicklist":{"sub":
-     {"attr":{"item":[...],
+     {"attr":{"item"    :[...],
               "not item":[...]}}}}
 
 =over
@@ -715,9 +1089,9 @@ detail level (see data structures)
 =head2 Item : Ex
 
     {"item":{"sub":
-     {"ex":{"type":[...],
+     {"ex":{"type"    :[...],
             "not type":[...],
-            "lv":...}}}}
+            "lv"      :...}}}}
 
 =over
 
@@ -734,9 +1108,9 @@ detail level (see data structures)
 =head2 Item : Attr
 
     {"item":{"sub":
-     {"attr":{"id":[...],
-              "not id":[...],
-              "type":[...],
+     {"attr":{"id"      :[...],
+              "not id"  :[...],
+              "type"    :[...],
               "not type":[...]}}}}
 
 =over
@@ -755,14 +1129,10 @@ filter the item changes by type
 
 =over
 
-=item * commands() ?
-
 =item * dccs() ?
 
 =item * Error messages?
 
 =item * support for redirect_event?
-
-=item * remote completions?
 
 =back
