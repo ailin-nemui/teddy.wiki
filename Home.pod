@@ -1,0 +1,41 @@
+=pod
+
+Teddy is a WebSocket Proxy for Irssi
+
+The release distribution can be found on [[http://anti.teamidiot.de/static/nei/*/Code/Irssi/]]
+
+=head1 Protocol documentation
+
+=over
+
+=item * [[Core protocol|Teddy Protocol for Irssi]]
+
+=item * [[Nu Extension for writing viewer clients|Viewer protocol for Irssi]]
+
+=item * [[Glowing Bear Extension|Glowing Bear extension to Teddy]]
+
+=back
+
+=head1 Clients
+
+=over
+
+=item * [[Glowing Bear for Irssi|https://github.com/ailin-nemui/glowing-bear/]] HTML / AngularJS client
+
+=item * [[Teddy Client for Android|https://github.com/aeirola/teddy-client]] Android client
+
+=item * Experimental HTML / VueJS client is part of the distribution archive in the testcons folder
+
+=back
+
+=head1 Proxy script Source code
+
+[[teddy-nu|https://github.com/ailin-nemui/teddy/tree/teddy-nu]]
+
+=head2 Technology used
+
+=over
+
+=item * [[Mojolicious|https://github.com/kraih/mojo]]
+
+=back
