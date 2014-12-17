@@ -24,7 +24,7 @@ The release distribution can be found on [[http://anti.teamidiot.de/static/nei/*
 
 =item * [[Teddy Client for Android|https://github.com/aeirola/teddy-client]] Android client
 
-=item * Experimental HTML / VueJS client is part of the distribution archive in the testcons folder
+=item * Experimental HTML / VueJS client is part of the distribution archive in the testcons folder ([[Screenshot|http://anti.teamidiot.de/static/nei/demo.png]])
 
 =back
 
