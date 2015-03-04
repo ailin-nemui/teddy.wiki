@@ -26,6 +26,8 @@ The release distribution can be found on [[http://anti.teamidiot.de/static/nei/*
 
 =item * Experimental HTML / VueJS client is part of the distribution archive in the testcons folder ([[Screenshot|http://anti.teamidiot.de/static/nei/demo.png]])
 
+=item * Irssi connected to itself available on the release page (early devel) ([[Screenshot|http://anti.teamidiot.de/static/nei/teddy-cli-debug.png]])
+
 =back
 
 =head1 Proxy script Source code
