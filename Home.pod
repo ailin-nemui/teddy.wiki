@@ -1,8 +1,10 @@
+=encoding utf8
+
 =pod
 
 Teddy is a WebSocket Proxy for Irssi
 
-The release distribution can be found on [[http://anti.teamidiot.de/static/nei/*/Code/Irssi/]]
+❄❄❄ B<The release distribution can be found on [[http://anti.teamidiot.de/static/nei/*/Code/Irssi/]]> ❄❄❄
 
 =head1 Protocol documentation
 
